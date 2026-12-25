@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Water_Editor/water_workshop.py - Version: 29
+#this belongs in apps/components/Water_Editor/water_workshop.py - Version: 30
 # X-Seti - Apr 2026 - IMG Factory 1.6 - Water Workshop
 # Built on temp_workshop.py / GUIWorkshop base
 
@@ -203,6 +203,7 @@ from pathlib import Path
 _root = Path(__file__).resolve().parents[3]  # apps/components/Water_Editor -> project root
 if str(_root) not in sys.path: sys.path.insert(0, str(_root))
 
+from apps.methods.statusbar_func import register_statusbar
 from apps.methods.gui_workshop import GUIWorkshop
 from apps.methods.imgfactory_svg_icons import SVGIconFactory
 from apps.methods.ribbon_system import RibbonMixin
@@ -210,7 +211,7 @@ from apps.methods.ribbon_dialog import RibbonIconsMixin
 
 App_name  = "Water Workshop"
 App_release      = 10                              # raise by hand for each release
-App_file_version = 29                             # must match Version: N at the top (tests/test_app_build.py)
+App_file_version = 30                             # must match Version: N at the top (tests/test_app_build.py)
 App_build        = f"{App_release}.{App_file_version}"   # e.g. 10.N
 App_date         = "Apr 2026"
 Build            = f"Build {App_build}"
@@ -1425,7 +1426,7 @@ class WaterWorkshop(RibbonIconsMixin, RibbonMixin, GUIWorkshop): #vers 2
         return tb
 
 
-    def setup_ui(self): #vers 5
+    def setup_ui(self): #vers 6
         """Titlebar / Water dock | ribbon-wrapped canvas tabs / status bar."""
         ml = QVBoxLayout(self)
         ml.setContentsMargins(*self.get_content_margins())
@@ -1435,12 +1436,12 @@ class WaterWorkshop(RibbonIconsMixin, RibbonMixin, GUIWorkshop): #vers 2
         centre_panel = self._create_centre_panel()
         self._draw_btns = {}
         ml.addWidget(self.ribbon_host(self._dock_layout(centre_panel,
-                                       [("Water", left_panel, 200, Qt.DockWidgetArea.LeftDockWidgetArea)])), 1)
+                                       [("Water Levels / Rects", left_panel, 200, Qt.DockWidgetArea.LeftDockWidgetArea)])), 1)
         self._build_ribbons()
 
         self._status_widget = self._create_status_bar()
         ml.addWidget(self._status_widget)
-        self._status_widget.setVisible(self.WS.get("show_statusbar", True))
+        register_statusbar(self, self._status_widget)
 
 
     def _build_ribbons(self): #vers 3
@@ -1579,7 +1580,7 @@ class WaterWorkshop(RibbonIconsMixin, RibbonMixin, GUIWorkshop): #vers 2
         hdr.setAlignment(Qt.AlignmentFlag.AlignCenter)
         hdr.setFont(self.panel_font)
         hdr.setStyleSheet("font-weight:bold; padding:2px;")
-        ll.addWidget(hdr)
+        #ll.addWidget(hdr)
         self._levels_list = QListWidget()
         self._levels_list.setAlternatingRowColors(True)
         self._levels_list.itemDoubleClicked.connect(self._edit_level)

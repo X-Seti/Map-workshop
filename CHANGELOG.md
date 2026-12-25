@@ -8923,6 +8923,7 @@ conclusively found despite extensive isolated testing.
      persists the current preload list's own real file paths, auto-
      restored the next time the dialog opens.
 
+- Dec 25 2026 - Shared files matched to IMG Factory 1.6: 27 updated, 2 added.
 - Aug 20 2026 - Loaded IPL rows now show white text (was greyed/
   normal same as unloaded),  mark preloaded entries as
   loaded white in obj browser ipl list. _style_ipl_name_item takes a
